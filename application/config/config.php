@@ -35,7 +35,7 @@ $config['base_url'] = 'http://localhost/ErickOktavianto_2411500048_Pwbo_CodeIgni
 | variable so that it is blank.
 |
 */
-$config['index_page'] = '';
+$config['index_page'] = 'index.php';
 
 /*
 |--------------------------------------------------------------------------

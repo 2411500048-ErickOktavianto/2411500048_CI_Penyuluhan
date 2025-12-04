@@ -45,7 +45,7 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link active">
+                <a href="<?php echo base_url('ortu')?>" class="nav-link active">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Orang tua</p>
                 </a>
