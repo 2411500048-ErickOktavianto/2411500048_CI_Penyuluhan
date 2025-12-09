@@ -73,4 +73,88 @@ class Ortu_controller extends CI_Controller {
 
         redirect('ortu');
     }
+
+    public function hapus_ortu($id)
+    {
+        $hapus = $this->Ortu_model->hapus($id);
+
+        if ($hapus) {
+            $this->session->set_flashdata('message', 
+                '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                    Data berhasil dihapus
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>'
+            );
+        } else {
+            $this->session->set_flashdata('message', 
+                '<div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Data gagal dihapus!
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>'
+            );
+        }
+
+        redirect('ortu');
+    }
+
+
+    public function ubah_ortu($id)
+    {
+        // ambil data server berdasar ID
+        $ortu = $this->Ortu_model->get_by_id($id);
+        if (!$ortu) {
+            show_404();
+        }
+
+        // rules form
+        $this->form_validation->set_rules('nama_ibu', 'Nama Ibu', 'required');
+        $this->form_validation->set_rules('nama_ayah', 'Nama Ayah', 'required');
+        $this->form_validation->set_rules('hubungan', 'Hubungan', 'required');
+
+        if ($this->form_validation->run() === FALSE) {
+            // tampilkan form edit dengan data lama
+            $data['ortu'] = $ortu;
+
+            $this->load->view('template/header');
+            $this->load->view('template/sidebar');
+            $this->load->view('ortu/edit', $data);
+            $this->load->view('template/footer');
+        } else {
+            // simpan perubahan
+            $updateData = [
+                'nama_ibu' => $this->input->post('nama_ibu', TRUE),
+                'nama_ayah'    => $this->input->post('nama_ayah', TRUE),
+                'hubungan'     => $this->input->post('hubungan', TRUE),
+            ];
+
+            $update = $this->Ortu_model->update($id, $updateData);
+
+            if ($update) {
+                $this->session->set_flashdata('message',
+                    '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Data berhasil diupdate
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>'
+                );
+            } else {
+                $this->session->set_flashdata('message',
+                    '<div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        Data gagal diupdate
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>'
+                );
+            }
+
+            redirect('ortu');
+        }
+
+    }
 }

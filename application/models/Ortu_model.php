@@ -14,6 +14,23 @@ class Ortu_model extends CI_Model{
         $this->db->insert($this->_table, $data);
         return ($this->db->affected_rows() != 1) ? false : true;
     }
+
+    public function hapus($id)
+    {
+        $this->db->where('id_ortu', $id);
+        return $this->db->delete($this->_table);
+    }
+
+    public function get_by_id($id)
+    {
+        return $this->db->get_where($this->_table, ['id_ortu' => $id])->row_array();
+    }
+
+    public function update($id, $data)
+    {
+        $this->db->where('id_ortu', $id);
+        return $this->db->update($this->_table, $data);
+    }
 }
 
 ?>

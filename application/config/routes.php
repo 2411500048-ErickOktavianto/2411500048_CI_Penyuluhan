@@ -54,7 +54,7 @@ $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
 
-// data
+// data ortu
 $route['ortu'] = 'ortu_controller/index';
 $route['ortu/tambah'] = 'ortu_controller/tambah_ortu';
 $route['ortu/hapus/(:num)'] = 'ortu_controller/hapus_ortu/$1';
