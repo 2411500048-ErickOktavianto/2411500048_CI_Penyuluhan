@@ -41,12 +41,12 @@
 
                     <div class="mb-3">
                         <label class="form-label">Email / Username</label>
-                        <input type="text" name="identity" class="form-control" required>
+                        <input type="text" name="identity" class="form-control" placeholder="Masukkan Email / Username Anda" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                        <input type="password" name="password" class="form-control" placeholder="Masukkan Password Anda" required>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">Login</button>

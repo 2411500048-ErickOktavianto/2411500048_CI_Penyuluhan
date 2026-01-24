@@ -51,7 +51,7 @@
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="<?php echo base_url('anak') ?>" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Anak</p>
                 </a>
@@ -74,13 +74,13 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link active">
+                <a href="<?php echo base_url('kunjungan') ?>" class="nav-link active">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Kunjungan</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="<?php echo base_url('pengukuran') ?>" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Pengukuran</p>
                 </a>
@@ -97,13 +97,13 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link active">
+                <a href="<?php echo base_url('laporan/kunjungan') ?>" class="nav-link active">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Laporan Kunjungan</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="<?php echo base_url('laporan/pengukuran') ?>" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Laporan Pengukuran</p>
                 </a>
